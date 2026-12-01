@@ -1,0 +1,608 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile containing account identity, active team, streak state, earned badges, and cumulative statistics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email kept strictly private in users collection",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL",
+          "maxLength": 500
+        },
+        "teamId": {
+          "type": "string",
+          "description": "ID of joined team",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teamName": {
+          "type": "string",
+          "description": "Display name of joined team",
+          "maxLength": 60
+        },
+        "totalXp": {
+          "type": "integer",
+          "description": "Total XP earned"
+        },
+        "consistencyXp": {
+          "type": "integer",
+          "description": "Bonus XP earned from streaks and consistency badges"
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current consecutive active days"
+        },
+        "longestStreak": {
+          "type": "integer",
+          "description": "Longest consecutive active days achieved"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "description": "Last active calendar day YYYY-MM-DD",
+          "maxLength": 10
+        },
+        "activeDaysCount": {
+          "type": "integer",
+          "description": "Total unique days studied"
+        },
+        "quizzesCompleted": {
+          "type": "integer",
+          "description": "Total quizzes finished"
+        },
+        "totalCorrect": {
+          "type": "integer",
+          "description": "Total questions answered correctly"
+        },
+        "totalAnswered": {
+          "type": "integer",
+          "description": "Total questions answered"
+        },
+        "badges": {
+          "type": "array",
+          "description": "Unlocked badge identifiers (max 32)"
+        },
+        "subjectsStudied": {
+          "type": "array",
+          "description": "List of studied subject IDs (max 32)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "teamId",
+        "teamName",
+        "totalXp",
+        "consistencyXp",
+        "currentStreak",
+        "longestStreak",
+        "lastActiveDate",
+        "activeDaysCount",
+        "quizzesCompleted",
+        "totalCorrect",
+        "totalAnswered",
+        "badges",
+        "subjectsStudied",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UnitProgress": {
+      "title": "UnitProgress",
+      "description": "Per-syllabus-unit mastery and difficulty clearance progress for a single user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attemptsCount": {
+          "type": "integer"
+        },
+        "bestAccuracy": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "clearedDifficulties": {
+          "type": "array"
+        },
+        "lastPracticedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "unitId",
+        "subjectId",
+        "attemptsCount",
+        "bestAccuracy",
+        "xpEarned",
+        "clearedDifficulties",
+        "lastPracticedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable record of a completed syllabus quiz session.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unitId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unitTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["foundation", "intermediate", "mastery"]
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "maxCombo": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "subjectId",
+        "subjectName",
+        "unitId",
+        "unitTitle",
+        "difficulty",
+        "correctCount",
+        "totalQuestions",
+        "accuracy",
+        "xpEarned",
+        "maxCombo",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public player leaderboard entry with zero PII for live individual and team-filtered standings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teamId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teamName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "totalXp": {
+          "type": "integer"
+        },
+        "consistencyXp": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "longestStreak": {
+          "type": "integer"
+        },
+        "badgeCount": {
+          "type": "integer"
+        },
+        "quizzesCompleted": {
+          "type": "integer"
+        },
+        "accuracyPct": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "teamId",
+        "teamName",
+        "totalXp",
+        "consistencyXp",
+        "currentStreak",
+        "longestStreak",
+        "badgeCount",
+        "quizzesCompleted",
+        "accuracyPct",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Team standing document aggregated in real time for teamwise online leaderboard updates.",
+      "type": "object",
+      "properties": {
+        "teamId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "motto": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["cobalt", "emerald", "amber", "crimson", "slate"]
+        },
+        "creatorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "totalXp": {
+          "type": "integer"
+        },
+        "consistencyXp": {
+          "type": "integer"
+        },
+        "totalStreakDays": {
+          "type": "integer"
+        },
+        "totalBadges": {
+          "type": "integer"
+        },
+        "quizzesCompleted": {
+          "type": "integer"
+        },
+        "memberCount": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teamId",
+        "name",
+        "motto",
+        "colorKey",
+        "creatorUid",
+        "totalXp",
+        "consistencyXp",
+        "totalStreakDays",
+        "totalBadges",
+        "quizzesCompleted",
+        "memberCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamFeedEvent": {
+      "title": "TeamFeedEvent",
+      "description": "Live milestone activity feed item broadcast when players complete quizzes or earn consistency badges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teamId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teamName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["quiz_completed", "badge_unlocked", "team_joined"]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "xpDelta": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "teamId",
+        "teamName",
+        "eventType",
+        "summary",
+        "xpDelta",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "CustomTopic": {
+      "title": "CustomTopic",
+      "description": "User-authored custom syllabus unit with multiple-choice questions across difficulty tiers and optional sharing.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teamId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "public"]
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "teamId",
+        "visibility",
+        "subjectId",
+        "subjectName",
+        "title",
+        "description",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedReport": {
+      "title": "SharedReport",
+      "description": "Public shareable snapshot of a player's mastery across all subjects, streaks, and badges (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teamId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teamName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "totalXp": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "longestStreak": {
+          "type": "integer"
+        },
+        "badgeCount": {
+          "type": "integer"
+        },
+        "overallAccuracy": {
+          "type": "integer"
+        },
+        "subjectSummaries": {
+          "type": "array"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "teamId",
+        "teamName",
+        "totalXp",
+        "currentStreak",
+        "longestStreak",
+        "badgeCount",
+        "overallAccuracy",
+        "subjectSummaries",
+        "isPublic",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profiles (owner-only read and write, isolates email PII)"
+    },
+    "/users/{userId}/unitProgress/{unitId}": {
+      "schema": {
+        "$ref": "#/entities/UnitProgress"
+      },
+      "description": "Per-unit syllabus mastery progress under user document"
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/QuizAttempt"
+      },
+      "description": "Immutable quiz attempt history under user document"
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public player leaderboard profiles without PII"
+    },
+    "/teams/{teamId}": {
+      "schema": {
+        "$ref": "#/entities/Team"
+      },
+      "description": "Teamwise live standings for online leaderboard updates"
+    },
+    "/teamFeed/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/TeamFeedEvent"
+      },
+      "description": "Live team milestone activity stream"
+    },
+    "/customTopics/{topicId}": {
+      "schema": {
+        "$ref": "#/entities/CustomTopic"
+      },
+      "description": "User-created custom syllabus units and questions with private/public sharing"
+    },
+    "/sharedReports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/SharedReport"
+      },
+      "description": "Shareable all-subjects mastery & streak report cards without PII"
+    }
+  }
+}

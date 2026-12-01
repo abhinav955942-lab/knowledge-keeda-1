@@ -1,0 +1,6 @@
+{
+  "name": "Syllabex",
+  "description": "Multi-subject syllabus quiz game with difficulty tiers, daily streaks, consistency badges, and live team leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
